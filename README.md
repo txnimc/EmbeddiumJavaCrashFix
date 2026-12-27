@@ -1,20 +1,16 @@
 # Embeddium Java Crash Fix
 
-Stops a Java bug from crashing the game in Embeddium's chunk code.
+Stops a Java bug from crashing the game in Embeddium's chunk code, for Forge 1.20.1.
 
-Built from one source tree for Fabric, NeoForge and Forge across Minecraft versions with
-[Stonecutter](https://stonecutter.kikugie.dev/). See
-`dev/playtest/README.md` for the automated playtests.
-
-| Minecraft | Loaders |
-|---|---|
-| 1.20.1 | Forge |
+Java 17.0.14 and later can crash while optimizing the methods that copy chunk sections for Embeddium. The crash log
+(`hs_err_pid*.log`) then names `ClonedChunkSectionCache::acquire`, `ClonedChunkSectionCache::clone` or
+`ClonedChunkSection::<init>` under "Current CompileTask". This mod tells Java not to use its optimizing compiler on those
+methods. It needs no launch options, and does nothing on Java versions without the bug.
 
 ## Building
 
 Needs JDK 25 for Gradle (other JDKs are downloaded as needed).
 
 ```
-./gradlew dist          # all jars into dist/
-./gradlew :26.4.1-fabric:runClient
+./gradlew dist          # the jar into dist/
 ```

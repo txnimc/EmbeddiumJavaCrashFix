@@ -1,23 +1,25 @@
 package ol1v3.embeddiumjavacrashfix;
 
-import ol1v3.embeddiumjavacrashfix.platform.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * Common entry point. Every loader's entry class (platform/<loader>) calls {@link #init} first, on the client and on
- * a dedicated server. Keep loader-specific code out of here: ask {@link Platform#get()} for what differs.
- */
 public final class EmbeddiumJavaCrashFix {
     public static final String MOD_ID = "embeddiumjavacrashfix";
-    public static final String NAME = "Embeddium Java Crash Fix";
-    public static final Logger LOG = LoggerFactory.getLogger(NAME);
+    public static final Logger LOG = LoggerFactory.getLogger("Embeddium Java Crash Fix");
 
     private EmbeddiumJavaCrashFix() {
     }
 
-    public static void init(Platform platform) {
-        Platform.set(platform);
-        LOG.info("{} loaded on {}", NAME, platform.loader());
+    public static void init() {
+        Runtime.Version java = Runtime.version();
+        if (!CompilerRules.affected(java)) {
+            LOG.info("Java {} doesn't have the compiler bug, nothing to do", java);
+            return;
+        }
+        try {
+            LOG.info("Java {} has the compiler bug: {}", java, CompilerRules.apply());
+        } catch (Exception | LinkageError e) {
+            LOG.warn("Couldn't set the compiler rules, so Java may still crash in Embeddium's chunk code", e);
+        }
     }
 }
