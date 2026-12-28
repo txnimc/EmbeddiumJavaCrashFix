@@ -31,11 +31,12 @@ final class CompilerRules {
     private CompilerRules() {
     }
 
-    /** Only the long-term versions without the check: 23.0.2, 24 and 24.0.1 have the bug too, but the mod stays off on Java 23+. */
     static boolean affected(Runtime.Version java) {
         return switch (java.feature()) {
             case 17 -> java.update() >= 14;
             case 21 -> java.update() >= 6;
+            case 23 -> java.update() >= 2;
+            case 24 -> java.update() < 2;
             default -> false;
         };
     }
