@@ -5,7 +5,7 @@ Stops a Java bug from crashing the game in Embeddium's chunk code, for Forge 1.2
 Java 17.0.14 and later can crash while optimizing the methods that copy chunk sections for Embeddium. The crash log
 (`hs_err_pid*.log`) then names `ClonedChunkSectionCache::acquire`, `ClonedChunkSectionCache::clone` or
 `ClonedChunkSection::<init>` under "Current CompileTask". This mod tells Java not to use its optimizing compiler on those
-methods. It needs no launch options, and does nothing on Java versions without the bug.
+methods. It needs no launch options, and turns itself off on Java 23 and later.
 
 ## Building
 

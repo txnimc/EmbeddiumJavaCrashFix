@@ -13,7 +13,7 @@ public final class EmbeddiumJavaCrashFix {
     public static void init() {
         Runtime.Version java = Runtime.version();
         if (!CompilerRules.affected(java)) {
-            LOG.info("Java {} doesn't have the compiler bug, nothing to do", java);
+            LOG.info("Java {}: the fix isn't needed, staying off", java);
             return;
         }
         try {
